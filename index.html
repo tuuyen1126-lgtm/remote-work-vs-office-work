@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remote vs Office Work – Vocabulary Practice</title>
+<meta name="claude:search" content="Interactive English vocabulary practice for intermediate learners based on a video about remote work versus office work. Five exercise types: listen and choose, matching with Vietnamese meanings, fill in the blank, dictation and word order. Uses the browser voice to read words and sentences aloud.">
+<style>
+:root{--bg:#f6faf9;--fg:#16302d;--card:#fff;--mut:#5b6f6c;--pri:#0f766e;--on:#fff;--ok:#d7f0d5;--okb:#2e7d32;--bad:#fbdcdc;--badb:#c62828;--bd:#cfe0dd;--sel:#cce9e5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a19;--fg:#e4f1ef;--card:#182826;--mut:#9ab3af;--pri:#2fb5a8;--on:#06201d;--ok:#1d3a20;--okb:#6fcf75;--bad:#3d1f1f;--badb:#ff8a8a;--bd:#2c4440;--sel:#23504b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a19;--fg:#e4f1ef;--card:#182826;--mut:#9ab3af;--pri:#2fb5a8;--on:#06201d;--ok:#1d3a20;--okb:#6fcf75;--bad:#3d1f1f;--badb:#ff8a8a;--bd:#2c4440;--sel:#23504b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px;color:var(--pri)}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+nav button{flex:1 1 auto;padding:8px 10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;font:inherit;font-size:13px;cursor:pointer}
+nav button.on{background:var(--pri);color:var(--on);border-color:var(--pri);font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px}
+.q{font-size:18px;font-weight:600;margin:6px 0 12px}
+.mut{color:var(--mut);font-size:14px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt,.btn{padding:11px 14px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;font:inherit;text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--sel)}
+.opt.sel{background:var(--sel);border-color:var(--pri)}
+.opt.ok{background:var(--ok);border-color:var(--okb)}
+.opt.bad{background:var(--bad);border-color:var(--badb)}
+.opt.ok::after{content:" ✅"}.opt.bad::after{content:" ❌"}
+.opt:disabled{cursor:default;color:var(--fg)}
+.btn{background:var(--pri);color:var(--on);border-color:var(--pri);font-weight:600;text-align:center}
+.btn.sec{background:var(--card);color:var(--pri)}
+.fb{margin-top:14px;min-height:24px}
+.fb .btn{margin-left:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols>div{display:grid;gap:8px;align-content:start}
+input{width:100%;padding:11px 14px;margin:10px 0;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.zone{min-height:52px;border:1px dashed var(--bd);border-radius:8px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{padding:6px 11px;border:1px solid var(--pri);border-radius:16px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.big{font-size:36px;font-weight:700;color:var(--pri)}
+table{width:100%;border-collapse:collapse;margin:10px 0}td{padding:8px;border-bottom:1px solid var(--bd)}td:last-child{text-align:right;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Remote vs Office Work – Vocabulary Practice</h1>
+<p class="sub">Intermediate · 5 exercises · Bấm 🔊 để nghe (dùng giọng đọc của trình duyệt)</p>
+<nav id="nav"></nav>
+<div id="stage"></div>
+</main>
+<script>
+const W=[
+["flexibility","sự linh hoạt","Remote work gives me a lot of ___."],
+["commute","quãng đường đi làm","My ___ takes an hour each way."],
+["productivity","năng suất","Her ___ increased in a quiet room."],
+["distraction","sự xao nhãng","Noisy coworkers are a big ___."],
+["eliminate","loại bỏ","Remote work can ___ the daily commute."],
+["efficient","hiệu quả","He is an ___ worker who finishes early."],
+["foster","thúc đẩy, nuôi dưỡng","Team lunches ___ good relationships."],
+["camaraderie","tình đồng đội","There is great ___ in our team."],
+["discipline","kỷ luật","Working from home needs a lot of ___."],
+["workspace","không gian làm việc","I set up a small ___ in my bedroom."],
+["circumstances","hoàn cảnh","Your personal ___ matter when you choose."],
+["boost","thúc đẩy, tăng cường","A tidy desk can ___ your focus."],
+["tackle","giải quyết","Today we will ___ a popular topic."],
+["suit","phù hợp với","Which working style will ___ you best?"],
+["balance","cân bằng","I try to ___ my work and personal life."],
+["call the shots","nắm quyền quyết định","When you work for yourself, you ___."],
+["rush hour","giờ cao điểm","I leave early to avoid ___ traffic."],
+["routine","thói quen hằng ngày","A morning ___ helps me start the day well."],
+["in-person","trực tiếp, gặp mặt","We prefer ___ meetings for big decisions."],
+["spark","khơi dậy, châm ngòi","Casual chats in the office can ___ new ideas."],
+["upside","mặt tích cực","The ___ is flexibility; the downside is feeling lonely."],
+["downside","mặt tiêu cực","The upside is flexibility; the ___ is feeling lonely."],
+["blurred boundaries","ranh giới bị mờ đi","Remote workers often have ___ between work and rest."],
+["separation","sự tách biệt","The office gives a clear ___ between work and home."],
+["individual preferences","sở thích cá nhân","The best choice depends on ___."],
+["tough to recreate","khó tái tạo lại","The office atmosphere is ___ at home."],
+["advantage","lợi thế, ưu điểm","One big ___ of remote work is saving time."],
+["challenge","thách thức","Staying motivated is a ___ for remote workers."],
+["popularity","sự phổ biến","Remote work is growing in ___."],
+["quality time","thời gian chất lượng bên nhau","He spends ___ with his children every evening."],
+["structure","sắp xếp, tổ chức","You can ___ your day however you like."],
+["avoid","tránh","I use headphones to ___ noise at home."],
+["traditional","truyền thống","Office work is the ___ way of working."],
+["glamorous","hào nhoáng, hấp dẫn","Working from home is not always as ___ as it looks."],
+["teamwork","làm việc nhóm","Good ___ helps us finish projects faster."],
+["organized","ngăn nắp, có tổ chức","She likes being ___ and having a clear plan."],
+["stress","căng thẳng","Traffic jams cause a lot of ___."],
+["schedule","lịch trình","The office gives you a daily ___."],
+["consider","cân nhắc","You should ___ your work style before you decide."],
+["physically","về mặt thể chất, trực tiếp tại chỗ","Leaving the office ___ helps you stop thinking about work."]];
+const $=id=>document.getElementById(id),st=$("stage");
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const AC=window.AudioContext||window.webkitAudioContext;let ac;
+const tone=(f,t0,d,type)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t0+d);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t0);o.stop(ac.currentTime+t0+d)};
+const sfx=ok=>{try{ac=ac||new AC();if(ac.state=="suspended")ac.resume();if(ok){tone(660,0,.15,"sine");tone(880,.12,.25,"sine")}else{tone(220,0,.18,"sawtooth");tone(160,.16,.3,"sawtooth")}}catch(e){}};
+const fs=x=>x[2].replace("___",x[0]);
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=speechSynthesis.getVoices().filter(x=>/^en[-_]/i.test(x.lang));u.voice=v.find(x=>/Google US|Samantha|Natural|Aria|Jenny|Daniel/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v[0]||null;u.lang=u.voice?u.voice.lang:"en-US";u.rate=t.includes(" ")?.72:.6;u.pitch=1;speechSynthesis.speak(u)}catch(e){}};
+const names=["1 Listen","2 Match","3 Fill the blank","4 Dictation","5 Word order","Results"];
+const keys=["l","m","f","d","o"],max={l:8,m:8,f:8,d:8,o:8};
+let S={},cur=0,D=sh(W);
+function nav(){$("nav").innerHTML=names.map((n,i)=>`<button class="${i==cur?"on":""}" data-i="${i}">${n}</button>`).join("");
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function go(i){cur=i;nav();[ex1,ex2,ex3,ex4,ex5,res][i]();window.scrollTo(0,0)}
+function done(k,sc,n){S[k]=sc;st.innerHTML=`<div class="card"><p class="mut">Exercise complete</p><div class="big">${sc} / ${n}</div><p>${sc==n?"Excellent! Tuyệt vời!":sc>=n/2?"Good job! Cố gắng thêm nhé.":"Keep practising! Luyện thêm nhé."}</p><button class="btn" id="nx">${cur<4?"Next exercise →":"See results →"}</button> <button class="btn sec" id="rt">Try again</button></div>`;
+$("nx").onclick=()=>go(cur+1);$("rt").onclick=()=>go(cur)}
+function mcq(k,items,i=0,sc=0){
+if(i>=items.length)return done(k,sc,items.length);
+const it=items[i];
+st.innerHTML=`<div class="card"><div class="mut">Question ${i+1} / ${items.length}</div><p class="q">${it.q}</p>${it.say?`<button class="btn sec" id="pl">🔊 Listen</button>`:""}<div class="opts">${it.opts.map(o=>`<button class="opt">${o}</button>`).join("")}</div><div class="fb" id="fb"></div><div style="text-align:right;margin-top:10px"><button class="btn sec" id="sk">${i+1<items.length?"Next →":"Finish"}</button></div></div>`;
+if(it.say){$("pl").onclick=()=>say(it.say)}
+$("sk").onclick=()=>mcq(k,items,i+1,sc);
+st.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+const ok=b.textContent==it.ans;if(ok)sc++;sfx(ok);
+st.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent==it.ans)x.classList.add("ok")});
+if(!ok)b.classList.add("bad");
+$("fb").innerHTML="✅ <b>"+it.fb.replace(" = ","</b> = ")+(ok?"":"<br>❌ <b>"+b.textContent+"</b> = "+(W.find(w=>w[0]==b.textContent)||["",""])[1])+`<span id="nq"></span>`;
+if(it.after)setTimeout(()=>say(it.after),700);
+$("nq").onclick=()=>mcq(k,items,i+1,sc)})}
+function ex1(){mcq("l",D.slice(0,8).map(x=>({say:x[0],q:"Listen and choose the word you hear.",ans:x[0],fb:x[0]+" = "+x[1],opts:sh([x[0],...sh(W.filter(y=>y!==x)).slice(0,3).map(y=>y[0])])})))}
+function ex3(){mcq("f",D.slice(16,24).map(x=>({q:x[2],ans:x[0],after:fs(x),fb:x[0]+" = "+x[1],opts:sh([x[0],...sh(W.filter(y=>y!==x)).slice(0,3).map(y=>y[0])])})))}
+function ex2(){
+const it=D.slice(8,16);let sel=null,wrong=0,left=8;
+st.innerHTML=`<div class="card"><p class="q">Match each word with its Vietnamese meaning.</p><p class="mut">Chọn một từ bên trái, rồi chọn nghĩa bên phải. Bấm từ tiếng Anh để nghe.</p><div class="cols"><div id="a"></div><div id="b"></div></div></div>`;
+const mk=(box,list,k)=>list.forEach(x=>{const b=document.createElement("button");b.className="opt";b.textContent=x[k];b.dataset.w=x[0];box.appendChild(b);
+b.onclick=()=>{
+if(!sel||sel.side==k){if(sel)sel.b.classList.remove("sel");sel={b,side:k};b.classList.add("sel");if(k==0)say(x[0]);return}
+const p=[sel.b,b];
+if(sel.b.dataset.w==b.dataset.w){sfx(1);p.forEach(y=>{y.classList.remove("sel");y.classList.add("ok");y.disabled=true});left--;if(!left)setTimeout(()=>done("m",Math.max(0,8-wrong),8),500)}
+else{sfx(0);wrong++;p.forEach(y=>y.classList.add("bad"));setTimeout(()=>p.forEach(y=>y.classList.remove("bad","sel")),500)}
+sel=null}});
+mk($("a"),sh(it),0);mk($("b"),sh(it),1)}
+function ex4(){
+const it=D.slice(24,32);let i=0,sc=0;
+(function r(){
+if(i>=8)return done("d",sc,8);
+const x=it[i];
+st.innerHTML=`<div class="card"><div class="mut">Word ${i+1} / 8</div><p class="q">Listen and type the word.</p><button class="btn sec" id="pl">🔊 Listen</button><p class="mut">Gợi ý nghĩa: ${x[1]}</p><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the word here"><button class="btn" id="ck">Check</button> <button class="btn sec" id="sk">${i<7?"Next →":"Finish"}</button><div class="fb" id="fb"></div></div>`;
+$("pl").onclick=()=>say(x[0]);$("sk").onclick=()=>{i++;r()};
+$("ck").onclick=()=>{const ok=$("in").value.trim().toLowerCase()==x[0];if(ok)sc++;sfx(ok);$("in").disabled=$("ck").disabled=true;
+$("fb").innerHTML=(ok?"":"❌ <s>"+$("in").value+"</s><br>")+"✅ <b>"+x[0]+"</b> = "+x[1]+`<span id="nq"></span>`;
+$("nq").onclick=()=>{i++;r()}}})()}
+function ex5(){
+const it=D.slice(32,40);let i=0,sc=0;
+(function r(){
+if(i>=8)return done("o",sc,8);
+const x=it[i],s=fs(x);
+let pool=sh(s.split(" ").map((w,j)=>({w,j}))),ans=[];
+st.innerHTML=`<div class="card"><div class="mut">Sentence ${i+1} / 8</div><p class="q">Put the words in the correct order.</p><p class="mut">Từ gợi ý: ${x[0]} = ${x[1]}</p><div class="zone" id="ans"></div><div class="zone" id="pool"></div><button class="btn" id="ck">Check</button> <button class="btn sec" id="rs">Reset</button> <button class="btn sec" id="sk">${i<7?"Next →":"Finish"}</button><div class="fb" id="fb"></div></div>`;
+const draw=()=>{[["ans",ans,pool],["pool",pool,ans]].forEach(([id,a,b])=>{$(id).innerHTML="";a.forEach(c=>{const e=document.createElement("button");e.className="chip";e.textContent=c.w;e.onclick=()=>{a.splice(a.indexOf(c),1);b.push(c);draw()};$(id).appendChild(e)})})};
+draw();
+$("rs").onclick=()=>{pool=sh(pool.concat(ans));ans=[];draw()};$("sk").onclick=()=>{i++;r()};
+$("ck").onclick=()=>{if(pool.length)return;const ok=ans.map(c=>c.w).join(" ")==s;if(ok)sc++;sfx(ok);$("ck").disabled=$("rs").disabled=true;
+$("fb").innerHTML=(ok?"✅ <b>"+s+"</b> ":"❌ Correct: <b>"+s+"</b> ")+`<button class="btn sec" id="pl">🔊</button><span id="nq"></span>`;
+$("pl").onclick=()=>say(s);setTimeout(()=>say(s),700);$("nq").onclick=()=>{i++;r()}}})()}
+function res(){
+const tot=keys.reduce((a,k)=>a+(S[k]||0),0),mx=keys.reduce((a,k)=>a+max[k],0);
+st.innerHTML=`<div class="card"><p class="q">Your results</p><table>${keys.map((k,i)=>`<tr><td>${names[i]}</td><td>${S[k]==null?"–":S[k]+" / "+max[k]}</td></tr>`).join("")}</table><div class="big">${tot} / ${mx}</div><button class="btn" id="ag">Start again</button></div>`;
+$("ag").onclick=()=>{S={};D=sh(W);go(0)}}
+go(0);
+</script>
+</body>
+</html>
